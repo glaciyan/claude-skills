@@ -1,0 +1,11 @@
+{
+  "name": "my-claude-skills",
+  "owner": { "name": "Your Name" },
+  "plugins": [
+    {
+      "name": "personal-skills",
+      "source": "./plugins/personal-skills",
+      "description": "How I like things explained, and my Worksheet design system for artifacts."
+    }
+  ]
+}
