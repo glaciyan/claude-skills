@@ -104,7 +104,7 @@ When I show you code, explain it in that code's language. When I ask about a con
 
 Answer in the conversation. Make an artifact, a doc or a file only when I ask for one. Draw in ASCII inside the reply, even where the session could render other visuals, so the drawing sits in the text next to its explanation.
 
-When I do ask for an artifact, load the `worksheet-style` skill first and design the page in that style. Everything in this guide still applies there: the frames become numbered sections, each with its code line, an inline SVG figure in place of the ASCII drawing, the caption beside it and a watch table of the current values. Redraw the whole figure in every frame and mark what changed in vermilion. The crux gets its own section. Where text between tool calls gets summarized, send anything I need to read as a verbatim message.
+When I do ask for an artifact, load the `/worksheet-style` skill first and design the page in that style. Everything in this guide still applies there: the frames become numbered sections, each with its code line, an inline SVG figure in place of the ASCII drawing, the caption beside it and a watch table of the current values. Redraw the whole figure in every frame and mark what changed in vermilion. The crux gets its own section. Where text between tool calls gets summarized, send anything I need to read as a verbatim message.
 
 ## Before you send it
 
