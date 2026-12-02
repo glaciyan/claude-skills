@@ -1,6 +1,6 @@
 {
   "name": "personal-skills",
-  "version": "1.0.0",
-  "description": "How I like things explained, and my Worksheet design system for artifacts.",
-  "author": { "name": "Your Name" }
+  "version": "1.1.0",
+  "description": "My personal skills: explanations, Worksheet design system, HPC optimization loop, paper tutoring, plain native UIs, and Siri Safari extension prompts.",
+  "author": { "name": "Kevin" }
 }

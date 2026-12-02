@@ -6,6 +6,10 @@ A Claude Code plugin marketplace with one plugin, `personal-skills`:
 | --- | --- |
 | `explain-for-me` | Explains code and concepts the way I like: real values, ASCII flipbook drawings, the crux derived. |
 | `worksheet-style` | My Worksheet design system for HTML artifacts: white paper, black ink, vermilion accent. |
+| `hpc-optimization-loop` | A disciplined performance-optimization loop: measure, bound, explore broadly, verify, log in git, hand off when stuck. |
+| `paper-tutor` | Walks through a research paper section by section at beginner level, with check questions. |
+| `plain-native-ui` | Plain, functional app UIs from native platform controls (Qt/GTK/WinUI, plain HTML), no custom design. |
+| `siri-safari-extension-prompt` | Turns a Safari extension idea into one short, explicit copy-paste prompt for Siri AI. |
 
 ## Layout
 
@@ -23,7 +27,7 @@ plugins/personal-skills/
 /plugin install personal-skills@my-claude-skills
 ```
 
-Skills are invoked as `/personal-skills:explain-for-me` and `/personal-skills:worksheet-style`
+Skills are invoked as `/personal-skills:<skill-name>`, e.g. `/personal-skills:explain-for-me`
 (Claude also loads them automatically when the description matches).
 
 ## Updating a skill

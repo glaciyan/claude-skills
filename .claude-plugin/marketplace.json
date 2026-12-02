@@ -1,11 +1,11 @@
 {
   "name": "my-claude-skills",
-  "owner": { "name": "Your Name" },
+  "owner": { "name": "Kevin" },
   "plugins": [
     {
       "name": "personal-skills",
       "source": "./plugins/personal-skills",
-      "description": "How I like things explained, and my Worksheet design system for artifacts."
+      "description": "My personal skills: explanations, Worksheet design system, HPC optimization loop, paper tutoring, plain native UIs, and Siri Safari extension prompts."
     }
   ]
 }
