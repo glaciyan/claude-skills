@@ -1,6 +1,7 @@
 ---
 name: "explain-for-me"
 description: "How to explain code or a concept to me so it lands. Use whenever I ask what some code does, how it works, or for the idea behind an algorithm, data structure or piece of theory."
+disable-model-invocation: true
 ---
 
 # Explaining things to me

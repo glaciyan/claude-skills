@@ -1,6 +1,7 @@
 ---
 name: "plain-native-ui"
 description: "Use when building desktop (especially Linux and Windows) or web app UIs, to keep them plain and functional, built from native platform controls with no custom design."
+disable-model-invocation: true
 ---
 
 # Plain Native UI

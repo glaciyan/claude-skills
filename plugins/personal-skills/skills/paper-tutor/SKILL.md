@@ -1,6 +1,7 @@
 ---
 name: "paper-tutor"
 description: "Use when the user shares a research paper and wants to understand it step by step, with check questions, explained at a beginner level."
+disable-model-invocation: true
 ---
 
 # Paper tutor
