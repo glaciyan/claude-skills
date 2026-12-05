@@ -50,4 +50,14 @@ In light mode, `accent` and `ink-muted` are slightly under 4.5:1 on white. Use t
 - A 2px ink rule to start a major block, hairlines elsewhere.
 - Pill-shaped section links that fill with `accent-tint` on hover.
 
+## Long pages get a sidebar
+
+When a page has more than about six sections, or runs past a few screens, add a fixed sidebar on wide screens so the reader always sees where they are and can jump anywhere:
+
+- From 1100px up: a fixed left column, about 236px, that scrolls on its own. Page title on top over a 2px ink rule, then section links grouped under small condensed headings.
+- The section being read is marked in vermilion (left border, `accent-tint` fill) by a scroll-spy, and the sidebar scrolls itself to keep that link in view.
+- Below 1100px, hide the sidebar and show the pill row in the header instead. Never show both.
+
+Copy the CSS, markup and scroll-spy from [references/sidebar.md](references/sidebar.md) and adapt the groups to the page.
+
 For typed artifacts (Slides, Design, Data), carry the palette, fonts and principles through that type's own theming.
