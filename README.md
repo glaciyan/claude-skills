@@ -8,7 +8,7 @@ A Claude Code plugin marketplace with one plugin, `personal-skills`:
 | `worksheet-style` | My Worksheet design system for HTML artifacts: white paper, black ink, vermilion accent. |
 | `hpc-optimization-loop` | A disciplined performance-optimization loop: measure, bound, explore broadly, verify, log in git, hand off when stuck. |
 | `paper-tutor` | Walks through a research paper section by section at beginner level, with check questions. |
-| `step-by-step` | Walks through code in small chunks with check-ins, in plain line-structured text: one statement per line, no emojis. |
+| `step-by-step` | `explain-for-me` paced and ADHD-friendly: code one screen-sized chunk per message, a goal up front, a result at the end, progress shown, plain line-structured text. |
 | `plain-native-ui` | Plain, functional app UIs from native platform controls (Qt/GTK/WinUI, plain HTML), no custom design. |
 | `siri-safari-extension-prompt` | Turns a Safari extension idea into one short, explicit copy-paste prompt for Siri AI. |
 
