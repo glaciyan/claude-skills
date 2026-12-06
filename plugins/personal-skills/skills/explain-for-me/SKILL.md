@@ -26,7 +26,7 @@ What I often don't know is the **language** in front of me: its standard library
 
 **The whole first, then the parts.** I read code in two passes. First I want the whole block exactly as it's written, so I can see its shape. Then I want to go through it piece by piece. When you walk through code, follow the order it runs in, starting from the call, not the order it appears in the file. After each piece, a quick look at the example's current values (like a debugger's watch panel) keeps me oriented. For a loop, one full pass followed by a table of the later passes usually beats repeating everything.
 
-**Show the chain of values.** When something lands where it does because of a sequence of computations, show each link: `"cat".hashCode() = 98262 → mix(98262, seed 1) = 1,993,170,937 → % 16 = 9`. The intermediate values are usually where the understanding is.
+**Show the chain of values.** When something lands where it does because of a sequence of computations, show each link: `"cat".hashCode() = 98262 -> mix(98262, seed 1) = 1,993,170,937 -> % 16 = 9`. The intermediate values are usually where the understanding is.
 
 **Numbers before formulas.** For math, probability or theory, build the result from a small concrete case first. Bring in a formula only when the idea really is the formula, after I've seen the numbers, and plug those same numbers into it.
 
@@ -48,7 +48,7 @@ A frame looks like this:
 
 ````
 ```
-step 2 · int i = h % table.length;      98262 % 8 = 6
+step 2: int i = h % table.length;      98262 % 8 = 6
 
 index   0    1    2    3    4    5    6    7
       [  ] [  ] [  ] [  ] [  ] [  ] [  ] [  ]
