@@ -132,14 +132,8 @@ The recap opens with the result for the walkthrough's goal.
 
 - Next, ok, yes:
     send the next chunk.
-- A question:
-    answer it in the same structured style,
-    repeat Values if they matter to the answer,
-    end with the same check-in line. Stay on this chunk.
-- A part I name, or "unclear":
-    explain that part again from a new angle:
-      a smaller step, a second input, or a drawing.
-    End with the same check-in line.
+- A question, a part I name, or "unclear":
+    send an answer, then `Where we are:`, then the continuation (see Answering a question).
 - Skip, or go to N:
     jump there, and give the Values at that chunk's entry so it stands alone.
 - Faster:
@@ -148,6 +142,45 @@ The recap opens with the result for the walkthrough's goal.
     split the current chunk.
 - Stop:
     send the recap.
+
+## Answering a question
+
+A question pulls me out of the chunk.
+The reply puts me back exactly where I left, so I never scroll up.
+It has three sections, in order:
+
+1. The answer, in the structured text style, with real values.
+   For "unclear" or a named part: that part again from a new angle,
+     a smaller step, a second input, or a drawing.
+2. `Where we are:`
+   - `Chunk N/M: <name>. Goal: <goal>.`
+   - The code the question was about, repeated in a fenced block with its marker.
+   - The Values at that point, one item per name in play.
+   - One line on what the answer changes for the rest, when it changes something.
+3. The continuation: the rest of the chunk from the part after the one asked about,
+     then Result, Values and the check-in.
+   A question about the last part, or the chunk as a whole,
+     continues with Result, Values and the check-in.
+   Find the part from the code I quote or the name I use;
+     with neither, take the part closest to the question's topic.
+
+Adjust the continuation to what the question shows:
+- A missing idiom or concept:
+    link it again where it shows up in the remaining parts.
+- A wrong picture of how something works:
+    the remaining parts contrast the real behaviour with it, using the example's values.
+- A detail I care about (mutation, types, cost, edge cases):
+    point it out where it shows up in the remaining parts and later chunks.
+- Several questions in one chunk:
+    split the remaining parts smaller.
+- A question that runs ahead:
+    answer in one or two lines, name the chunk that covers it,
+    and shorten that chunk's explanation of it later.
+- A change to what comes after:
+    put the new map lines under `Where we are:` and use them from then on.
+
+When answer and continuation do not fit one screen,
+  the continuation covers only the next part, then the check-in.
 
 ## 5. Recap
 
@@ -235,6 +268,49 @@ counts[w] = counts.get(w, 0) + 1      # 3
 - The second `"the"` finds `1` and stores `2`.
 
 Result: `.lower()` in part 2 makes `"The"` into `"the"` before any key is stored, so both land on `"the": 2`.
+
+Values:
+
+- `text` = `"The cat saw the dog"`
+- `counts` = `{"the": 2, "cat": 1, "saw": 1, "dog": 1}`
+
+Next: chunk 2/2, top_words: `cat` comes before `dog` in a three-way tie at 1. Reply next, or name a part to go over again.
+````
+
+## Example reply to a question
+
+After the chunk above, I ask: "does `.lower()` change `text`?"
+
+````
+- No. `.lower()` returns a new string.
+  - `text` stays `"The cat saw the dog"`.
+  - `text.lower()` is a separate object, `"the cat saw the dog"`.
+  - Python strings never change in place, same as Java's `String`.
+  - Java: `s.toLowerCase()` also returns a new string.
+
+Where we are:
+
+- Chunk 1/2: word_counts. Goal: `"The"` and `"the"` end up as one key, `"the": 2`.
+
+```python
+for w in text.lower().split():        # 2
+```
+
+- `text` = `"The cat saw the dog"`, unchanged
+- `counts` = `{}`, filled by part 3
+- Part 3 is the one line here that does change something in place.
+
+```python
+counts[w] = counts.get(w, 0) + 1      # 3
+```
+
+- `counts[w] = ...` changes the dict in place, unlike `.lower()`.
+  - Java: `map.put(w, ...)`
+- `counts.get(w, 0)` returns the stored count, or `0` for a new key.
+  - Java: `map.getOrDefault(k, 0)`
+- The second `"the"` finds `1` and stores `2`.
+
+Result: `.lower()` makes a lowercase copy before any key is stored, so `"The"` and `"the"` both land on `"the": 2`.
 
 Values:
 
