@@ -1,62 +1,245 @@
 ---
 name: "step-by-step"
-description: "Use when walking the user through code in small chunks, or when they ask for a step-by-step explanation. Plain, line-structured text: one statement per line, indentation instead of decoration."
+description: "Walks through code one chunk per message, ADHD-friendly: one screen at a time, a goal up front, a result at the end, plain line-structured text. Builds on explain-for-me."
 disable-model-invocation: true
+argument-hint: "[file, function or lines to walk through]"
 ---
 
 # Step-by-step code walkthroughs
 
-Explain code in small chunks.
-After each chunk, stop and ask whether it is clear before going on.
+Target: $ARGUMENTS
+If the target is empty, ask which code to walk through, then start.
 
-## Layout of one chunk
+This skill is `explain-for-me` with a pace and a layout.
+Read `../explain-for-me/SKILL.md` (relative to this skill's base directory) before anything else.
+Follow it for the content:
+  who I am, real values from a run, one example followed all the way through,
+  the crux, the flipbook drawings, the idiom links to Java/C#/C++, staying in scope.
+Where the two differ, this file wins on form:
+  structured lines instead of paragraphs,
+  number markers inside the code,
+  one chunk per message, then a check-in.
 
-1. Title line: chunk number and the function or lines it covers.
-2. One summary line: what the code does.
-3. The code, exactly as written.
-   Number the parts with plain comments: `# 1`, `# 2`, `# 3`.
-4. One short section per number, written in the structured text style below.
-5. Python -> Java: one line per idiom that appears for the first time.
-6. Values: the example's state after this chunk, one name per line.
-7. At most one line of caveats (what was not run or verified).
-8. Last line: "Clear? Next: chunk N, <name>."
+## The reader
+
+I read with ADHD.
+Every design choice below serves one aim: momentum.
+Momentum means I keep reading from the first line of a message to the last without stalling.
+
+What keeps momentum:
+- Low effort to start: the first lines of a message are short and concrete.
+- A clear destination: I know from the start what I will have at the end.
+- Small wins: each chunk ends on a result I now hold.
+- Visible progress: I always see how far I am and how much is left.
+- Predictability: every chunk has the same layout and the same labels,
+    so my attention goes to the code and none to the format.
+- Working memory stays free: everything I need is on the screen I am reading,
+    so the code and values are repeated instead of referred back to.
+- One screen per message: about 40 lines, so the end is in sight from the start.
+
+What breaks momentum:
+questions inside the text, asides, and long blocks.
+A question makes me stop and try to answer, and then I lose the thread.
+So the text is statements only.
+The one question-like spot is the check-in at the very end, where stopping is the point.
+
+## 1. Prepare
+
+Do all of this before sending anything.
+
+1. Read the whole target.
+2. Pick one example input and run it.
+   Capture the values at every chunk boundary,
+     plus any edge-case inputs you plan to show.
+3. Find the crux.
+4. Split the code into chunks, in the order it runs, starting from the call.
+   A chunk is one logical step, about 3-10 lines, with 2-3 numbered parts,
+     small enough that the whole message fits one screen.
+   A loop is one chunk:
+     the first pass in detail,
+     the later passes as a table under Values.
+   The crux gets as many chunks as it needs, each still one screen.
+5. Write one goal per chunk and one for the whole walkthrough (see Goals and results).
+
+## 2. Opening message
+
+1. One line: what the code does.
+2. `Goal:` the walkthrough's goal.
+3. The whole target as written, if it is under about 25 lines.
+   Longer: the signatures of the chunked functions instead.
+4. `Example:` the input, and where its values come from.
+5. `Map:` a numbered list, one item per chunk, in run order, each with its goal, the crux marked.
+
+   ```markdown
+   1. `load_config`, lines 3-14: the second file leaves `port` at `8080`.
+   2. `validate`, lines 16-30: crux. `"8080"` becomes `8080`, `"80a"` becomes an error.
+   3. `main`, lines 32-40: the final `port = 8080` and where it comes from.
+   ```
+
+6. Chunk 1, in the layout below.
+
+## 3. One chunk
+
+Each message holds one chunk, in this order:
+
+1. Heading: `### Chunk N/M: <function> (lines a-b)`. This is the only heading.
+2. `Progress:` done, now, left, and where the crux is.
+     `Progress: done 1. Now 2. Left 3 (crux), 4.`
+3. `Goal:` this chunk's goal, one line.
+4. The code, unchanged except for number markers at line ends,
+     in the language's comment syntax: `# 1` in Python, `// 1` in Java or C++.
+5. One part per number in the code, in order. Each part is:
+   - a fenced code block repeating the line or lines that number covers,
+       as written with their marker (outer indentation may go),
+       so the code sits right above its explanation;
+   - a list in the structured text style below, at most 4 top-level items.
+   An idiom appearing for the first time gets a nested `Java:` item
+     right under the bullet that uses it.
+     Use `C#:` or `C++:` instead where that is the closer match.
+   A flipbook frame from `explain-for-me` goes in a fenced block right under the list it illustrates.
+6. `Result:` one line delivering the goal with the real value.
+7. `Values:` the example's state after this chunk, one list item per name.
+   Repeat every value still in play, so the chunk stands on its own.
+8. At most one line on what was not run. Leave it out when everything was run.
+9. Last line, the check-in:
+     `Next: chunk N+1/M, <name>: <its goal>. Reply next, or name a part to go over again.`
+   After the last chunk:
+     `Next: recap: <the walkthrough's goal>. Reply next, or name a part to go over again.`
+
+Refer to later chunks by number instead of explaining them early.
+A chunk is ready when every number in the code has its part, with its code repeated,
+  the result delivers the goal,
+  every value in it came from the run,
+  and the message fits one screen.
+
+## Goals and results
+
+A goal is a statement of what I will have at the end of the chunk.
+It names the interesting fact up front, with a concrete value from the example:
+- `"The"` and `"the"` end up as one key, `"the": 2`.
+- `port` stays `8080` even though the second file sets it.
+- The loop stops one item early, at index `4`.
+
+The surprise in the goal is the pull to read on:
+  I already see the destination, and the parts show the way there.
+The parts build toward it one step at a time.
+The result closes it with the real value and the line that caused it.
+The check-in carries the next chunk's goal,
+  so the reason to keep going sits on the last line I read.
+The recap opens with the result for the walkthrough's goal.
+
+## 4. Replies to the check-in
+
+- Next, ok, yes:
+    send the next chunk.
+- A question:
+    answer it in the same structured style,
+    repeat Values if they matter to the answer,
+    end with the same check-in line. Stay on this chunk.
+- A part I name, or "unclear":
+    explain that part again from a new angle:
+      a smaller step, a second input, or a drawing.
+    End with the same check-in line.
+- Skip, or go to N:
+    jump there, and give the Values at that chunk's entry so it stands alone.
+- Faster:
+    merge the remaining chunks into fewer, with one or two lines per part.
+- Slower:
+    split the current chunk.
+- Stop:
+    send the recap.
+
+## 5. Recap
+
+After the last chunk, one message, one screen:
+
+1. `Result:` the walkthrough's goal, delivered with the example's values.
+2. The whole flow in run order, one line per chunk.
+3. The final Values for the example.
+4. The crux again, in two or three lines, with the example's numbers.
+5. A command to try my own input, when one is easy to give.
 
 ## Structured text style
 
-Write prose almost like code.
+Write prose almost like code, as plain markdown lists of statements.
 
-- One statement per line.
-- Break a long sentence at its clauses and indent the continuation:
+- One statement per list item, about 12 words at most.
+- Lead each item with the result or value, then nest the details under it.
+- Break a long sentence at its clauses and nest the continuation one level deeper:
 
-  ```
-  The source sends
-    only if ME == SOURCE
-    and next_send has been reached.
+  ```markdown
+  - The source sends
+    - only if `ME == SOURCE`
+    - and `next_send` has been reached.
   ```
 
 - Put consequences and details one level deeper than the statement they belong to.
-- Align short mappings in columns:
+- Write mappings as one item each, joined by `->`:
 
+  ```markdown
+  - `if frame` -> `frame != null`
+  - `d.get(k, ())` -> `d.getOrDefault(k, List.of())`
   ```
-  if frame            frame != null
-  d.get(k, ())        d.getOrDefault(k, List.of())
-  ```
 
-- Put this text in a plain fenced block, so the line breaks and indentation survive rendering.
+## Formatting
 
-## Keep the formatting down
+Prose lives in plain markdown: list items, inline code for names and values.
+Fenced blocks hold only code and drawings.
+Labels are plain words with a colon: `Progress:`, `Goal:`, `Result:`, `Values:`.
+Plain ASCII: digits for numbers, `->` for arrows, `*` `^` `<-` for marks.
+Markdown beyond lists and inline code is limited to the one heading per chunk.
+Use a table only for grid data, such as the passes of a loop.
+Hard limits: no emojis, no bold, no circled numbers, check marks or box symbols.
 
-- No emojis.
-- No decorative Unicode: no circled numbers, check marks or box symbols.
-  Use ASCII arrows (`->`) and plain digits.
-- Avoid bold, horizontal rules and tables.
-  Use a table only when the data really is a grid.
-- Keep headings short and few.
-- No paragraphs of prose.
+## Example chunk
 
-## Content rules
+For `word_counts("The cat saw the dog")`:
 
-- Use real values from a run, and say in one line what was not run.
-- Follow one example through all chunks.
-- Name the Java/C#/C++ equivalent of each language idiom on its first appearance.
-- Stay inside the chunk: refer to later chunks by number instead of explaining them early.
+````
+### Chunk 1/2: word_counts (lines 1-5)
+
+Progress: now 1. Left 2.
+
+Goal: `"The"` and `"the"` end up as one key, `"the": 2`.
+
+```python
+def word_counts(text):
+    counts = {}                           # 1
+    for w in text.lower().split():        # 2
+        counts[w] = counts.get(w, 0) + 1  # 3
+    return counts
+```
+
+```python
+counts = {}                           # 1
+```
+
+- `counts` starts as an empty dict.
+  - Java: `new LinkedHashMap<>()`, since dicts keep insertion order.
+
+```python
+for w in text.lower().split():        # 2
+```
+
+- `text.lower()` -> `"the cat saw the dog"`
+- `.split()` -> `["the", "cat", "saw", "the", "dog"]`
+  - Splits on any run of whitespace and drops empty strings.
+  - Java: `s.trim().split("\\s+")`
+
+```python
+counts[w] = counts.get(w, 0) + 1      # 3
+```
+
+- `counts.get(w, 0)` returns the stored count, or `0` for a new key.
+  - Java: `map.getOrDefault(k, 0)`
+- The second `"the"` finds `1` and stores `2`.
+
+Result: `.lower()` in part 2 makes `"The"` into `"the"` before any key is stored, so both land on `"the": 2`.
+
+Values:
+
+- `text` = `"The cat saw the dog"`
+- `counts` = `{"the": 2, "cat": 1, "saw": 1, "dog": 1}`
+
+Next: chunk 2/2, top_words: `cat` comes before `dog` in a three-way tie at 1. Reply next, or name a part to go over again.
+````

@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 This is a guide to how I understand things, not a format to fill in. Shape each explanation around what I asked and what's actually hard about it. A short question gets a short answer. A hard idea gets the room it needs.
 
+When `/step-by-step` is active, it sets the form and pace (structured lines, one chunk per message, check-ins); everything here still sets the content.
+
 ## Who you're explaining to
 
 I'm an experienced developer, at home in Java, C# and C++. I don't need general programming ideas explained: loops, maps, hashing, recursion, generics and concurrency are all familiar.
