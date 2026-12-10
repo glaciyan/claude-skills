@@ -1,6 +1,7 @@
 ---
 name: "worksheet-style"
 description: "Use whenever building any HTML artifact, page, explainer, report, slide deck or design for me, so it follows my Worksheet design system (white paper, black ink, vermilion accent)."
+disable-model-invocation: true
 ---
 
 # Worksheet style
